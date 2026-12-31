@@ -15,8 +15,10 @@
 @font-face{font-family:"Hanken Grotesk";font-weight:600;font-display:swap;src:url(fonts/hanken-grotesk-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Hanken Grotesk";font-weight:700;font-display:swap;src:url(fonts/hanken-grotesk-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Hanken Grotesk";font-weight:800;font-display:swap;src:url(fonts/hanken-grotesk-latin-800-normal.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:light-dark(#f3f3f0,#121211);--card:light-dark(#fff,#1d1d1b);--ink:light-dark(#121212,#eeeeea);--mut:light-dark(#5f5f5a,#a9a9a3);--line:light-dark(#e2e2dc,#33332f);--soft:light-dark(#f6f6f3,#262624);--yel:#4a6074;--yelInk:#fff;--pos:light-dark(#0b6b3a,#5fd394);--neg:light-dark(#b3261e,#ff8a80);--sh:light-dark(0 1px 2px rgba(0,0,0,.05),0 0 0 transparent)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* cores claras por padrão; escuras quando o sistema está no modo escuro (funciona em navegadores antigos) */
+:root{color-scheme:light;--bg:#f3f3f0;--card:#fff;--ink:#121212;--mut:#5f5f5a;--line:#e2e2dc;--soft:#f6f6f3;--yel:#4a6074;--yelInk:#fff;--pos:#0b6b3a;--neg:#b3261e;--sh:0 1px 2px rgba(0,0,0,.05)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121211;--card:#1d1d1b;--ink:#eeeeea;--mut:#a9a9a3;--line:#33332f;--soft:#262624;--pos:#5fd394;--neg:#ff8a80;--sh:0 0 0 transparent}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121211;--card:#1d1d1b;--ink:#eeeeea;--mut:#a9a9a3;--line:#33332f;--soft:#262624;--pos:#5fd394;--neg:#ff8a80;--sh:0 0 0 transparent}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:150px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
