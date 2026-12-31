@@ -1,0 +1,57 @@
+# Gera o instalador do Windows e cria uma Release sozinho.
+# A cada envio para a main, confere a versão do package.json: se ainda não existe
+# uma Release "v<versão>", monta o instalador e publica. Para lançar uma versão
+# nova, basta aumentar "version" no package.json e enviar.
+name: Instalador (Windows)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    outputs:
+      versao: ${{ steps.v.outputs.versao }}
+      existe: ${{ steps.v.outputs.existe }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          versao=$(node -p "require('./package.json').version")
+          echo "versao=$versao" >> "$GITHUB_OUTPUT"
+          if gh release view "v$versao" > /dev/null 2>&1; then
+            echo "existe=true" >> "$GITHUB_OUTPUT"
+            echo "A Release v$versao já existe: nada a fazer."
+          else
+            echo "existe=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  windows:
+    needs: verificar
+    if: needs.verificar.outputs.existe == 'false'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run dist:win
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ needs.verificar.outputs.versao }}
+          name: Ajustes de Contratos ${{ needs.verificar.outputs.versao }}
+          body: |
+            Instalador do Windows: baixe o arquivo `.exe` abaixo e execute.
+            Como o instalador não tem assinatura digital, o Windows pode mostrar "O Windows protegeu o computador": clique em "Mais informações" e depois em "Executar assim mesmo".
+          files: dist/*.exe

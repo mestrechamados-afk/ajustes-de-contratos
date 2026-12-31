@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ajustes de contratos</title>
+<meta name="claude:search" content="Ajustes de contratos: calculadora da reforma tributária para contratos fechados até 28/02/2027 e faturados a partir de 01/03/2027. Informe os dados da empresa, o cliente, o nº do contrato ou pedido e calcule pelo total ou item a item (empreitada de construção civil, outros serviços ou material), no Lucro Real, Presumido ou Simples. Mostra passo a passo a nota com CBS, IBS e ISS/ICMS, os créditos T2 e T3 e o reequilíbrio, e salva em PDF ou Excel. Cartões claros com destaque em azul-ardósia.">
+<meta name="theme-color" content="#4a6074">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Hanken Grotesk";font-weight:400;font-display:swap;src:url(fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:500;font-display:swap;src:url(fonts/hanken-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:600;font-display:swap;src:url(fonts/hanken-grotesk-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:700;font-display:swap;src:url(fonts/hanken-grotesk-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:800;font-display:swap;src:url(fonts/hanken-grotesk-latin-800-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f0,#121211);--card:light-dark(#fff,#1d1d1b);--ink:light-dark(#121212,#eeeeea);--mut:light-dark(#5f5f5a,#a9a9a3);--line:light-dark(#e2e2dc,#33332f);--soft:light-dark(#f6f6f3,#262624);--yel:#4a6074;--yelInk:#fff;--pos:light-dark(#0b6b3a,#5fd394);--neg:light-dark(#b3261e,#ff8a80);--sh:light-dark(0 1px 2px rgba(0,0,0,.05),0 0 0 transparent)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{position:sticky;top:0;z-index:20;background:var(--bg);padding-block:14px;border-bottom:1px solid transparent}
+header.sc{border-bottom-color:var(--line);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+header.sc h1{font-size:clamp(22px,2.6vw,30px)}
+header.sc .sub{font-size:15px!important}
+@media(max-width:600px){header .btns button{min-height:40px;padding:6px 12px;font-size:14px}header.sc .sub{display:none}}
+@media(prefers-reduced-motion:no-preference){header h1{transition:font-size .2s}}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;font-weight:800;margin:0;letter-spacing:-.015em}
+h2{font-size:21px;line-height:1.2;margin:0 0 4px;font-weight:800}
+h3{font-size:16px;margin:0 0 4px;font-weight:700}
+p{margin:0 0 8px;max-width:70ch}
+.sub{color:var(--mut);font-size:15px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.2vw,24px);box-shadow:var(--sh)}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(14px,2.4vw,28px);align-items:start}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(14px,2.4vw,28px)}
+@media(max-width:920px){.grid{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:14px}
+.step{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.dot{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font-weight:800;font-size:15px}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:700;font-size:14px;margin-bottom:6px;padding:0;color:var(--mut)}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;background:var(--soft);padding:5px;border-radius:14px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:flex;flex-direction:column;justify-content:center;text-align:center;min-height:48px;height:100%;padding:7px 10px;border-radius:10px;font-weight:700;font-size:15px;line-height:1.2;cursor:pointer}
+.seg small{display:block;font-weight:500;font-size:13px;color:var(--mut);margin-top:2px}
+.seg input:checked+span{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.14);outline:2px solid var(--ink)}
+.seg input:focus-visible+span{outline:3px solid var(--yel)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin-top:12px}
+.f label{display:block;font-size:14px;font-weight:600;margin-bottom:4px;line-height:1.3}
+.f input,.f select{width:100%;min-height:46px;font:inherit;font-size:16px;padding:8px 12px;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:10px}
+.f input::placeholder{color:var(--mut);opacity:.8}
+.f input:focus-visible,.f select:focus-visible,button:focus-visible,.chk input:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
+.hint{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.4}
+.tag{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:600}
+.tag.on{background:var(--yel);color:var(--yelInk)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-top:12px;line-height:1.35;cursor:pointer}
+.chk input{width:22px;height:22px;margin:0;flex:none;accent-color:#4a6074}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;list-style:none}
+details summary::after{content:"+";margin-left:auto;font-size:22px;font-weight:500}
+details[open] summary::after{content:"−"}
+[hidden]{display:none!important}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{min-height:46px;padding:8px 18px;font:inherit;font-weight:700;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button.pri{background:var(--ink);color:var(--card);border-color:var(--ink)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.add{width:100%;margin-top:12px;border-style:dashed;border-width:2px}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:var(--soft)}
+.item .f input,.item .f select{background:var(--card)}
+.ihead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ihead button{min-height:40px;padding:6px 14px;font-size:14px}
+.ihead b{font-size:16px}
+.sep{border:0;border-top:1px solid var(--line);margin:16px 0 4px}
+#toast{font-size:14px;color:var(--mut)}
+.res{display:grid;gap:14px}
+.hero{background:var(--yel);color:var(--yelInk);border-radius:18px;padding:clamp(18px,3vw,30px)}
+.hero .id{font-size:14px;font-weight:600;opacity:.85;margin-bottom:8px}
+.hero .k{font-size:15px;font-weight:700}
+.hero .v{font-size:clamp(38px,6.2vw,66px);font-weight:800;line-height:1.02;letter-spacing:-.025em;margin:4px 0 10px;overflow-wrap:anywhere}
+.hero .s{font-size:16px;max-width:62ch;margin:0}
+.pill{display:inline-block;margin-top:12px;padding:5px 12px;border-radius:999px;background:var(--yelInk);color:var(--yel);font-weight:700;font-size:14px}
+.wf{list-style:none;margin:10px 0 0;padding:0}
+.wf li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:11px 0;border-top:1px solid var(--line)}
+.wf li:first-child{border-top:0}
+.wf .l{font-weight:700;font-size:15px}
+.wf .d{grid-column:1;font-size:13px;color:var(--mut);line-height:1.4}
+.wf .n{grid-row:1/3;grid-column:2;text-align:right;font-weight:700;white-space:nowrap;align-self:center}
+.wf .n.m{color:var(--neg)}.wf .n.p{color:var(--pos)}
+.wf .bar{grid-column:1/3;height:8px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}
+.wf .bar i{display:block;height:100%;border-radius:99px;background:var(--mut)}
+.wf li.sum{background:var(--soft);border-radius:12px;padding:12px;border-top:0;margin:6px 0}
+.wf li.sum .bar i{background:var(--ink)}
+.wf li.fin{background:var(--yel);color:var(--yelInk);border-radius:12px;padding:12px;border-top:0;margin-top:6px}
+.wf li.fin .d{color:var(--yelInk)}
+.wf li.fin .bar{background:rgba(255,255,255,.22)}.wf li.fin .bar i{background:var(--yelInk)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpis b{display:block;font-size:24px;line-height:1.15;overflow-wrap:anywhere}
+.kpis span{font-size:14px;color:var(--mut)}
+.bar3{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:4px 12px;align-items:center;margin:12px 0}
+.bar3 .lb{font-size:14px;font-weight:700;line-height:1.25}
+.track{display:flex;height:30px;border-radius:8px;overflow:hidden;background:var(--soft)}
+.track i{display:block;height:100%}
+.net{background:var(--ink)}
+.tax{background:repeating-linear-gradient(135deg,var(--mut) 0 4px,transparent 4px 8px)}
+.bar3 .val{grid-column:2;font-size:13px;color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mut);margin-top:4px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-size:14px;color:var(--mut);font-weight:600;vertical-align:bottom;white-space:normal}
+tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
+td.hl{background:var(--yel);color:var(--yelInk);font-weight:800}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.gl div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.gl b{display:block;font-size:16px;margin-bottom:2px}
+.gl p{font-size:14px;color:var(--mut);margin:0}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:14px 0}
+.tl div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px}
+.tl div.now{background:var(--yel);color:var(--yelInk);border-color:var(--yel)}
+.tl b{display:block;font-size:20px}
+ul.ck{margin:0;padding-left:18px;font-size:15px}ul.ck li{margin-bottom:6px}
+.note{font-size:13px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0;font-weight:700}.stack td:first-child::before{display:none}tr.tot td{border-top:0}}
+@media(prefers-reduced-motion:no-preference){.track i,.wf .bar i{transition:width .25s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band" id="hdr"><div class="wrap top">
+  <div><h1>AJUSTES DE CONTRATOS</h1><p class="sub" style="margin:6px 0 0;font-size:17px;font-weight:600">Fechado até 28/02/2027, faturado a partir de 01/03/2027</p></div>
+  <div class="btns">
+    <button type="button" class="pri" id="bPdf">Salvar em PDF</button>
+    <button type="button" id="bXls">Salvar em Excel</button>
+    <button type="button" id="copy">Copiar resumo</button>
+    <button type="button" id="bInst" hidden>Instalar app</button>
+    <span id="toast" role="status"></span>
+  </div>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+<form id="frm" autocomplete="off">
+  <section class="card">
+    <div class="step"><span class="dot">1</span><div><h2>Sua empresa</h2><p class="sub">Os dados saem no PDF e no Excel. O regime define que tributos saem em 2027 e quanto crédito a empresa pode tomar.</p></div></div>
+    <div class="row" style="margin-top:0">
+      <div class="f"><label for="emp">Razão social</label><input id="emp" type="text" placeholder="Nome da sua empresa"></div>
+      <div class="f"><label for="cnpj">CNPJ</label><input id="cnpj" type="text" inputmode="numeric" placeholder="00.000.000/0000-00"></div>
+      <div class="f"><label for="cid">Cidade/UF</label><input id="cid" type="text" placeholder="Ex.: Belo Horizonte/MG"></div>
+      <div class="f"><label for="cont">Contato</label><input id="cont" type="text" placeholder="Telefone ou e-mail"></div>
+    </div>
+    <hr class="sep">
+    <fieldset style="margin-top:12px"><legend>Regime tributário</legend>
+    <div class="seg">
+      <label><input type="radio" name="reg" id="reg-real" value="real"><span>Lucro Real<small>PIS/Cofins 9,25%</small></span></label>
+      <label><input type="radio" name="reg" id="reg-pres" value="pres" checked><span>Lucro Presumido<small>PIS/Cofins 3,65%</small></span></label>
+      <label><input type="radio" name="reg" id="reg-simp" value="simp"><span>Simples Nacional<small>DAS</small></span></label>
+    </div></fieldset>
+    <div class="row" data-r="pres"><div class="f"><label for="pcp">PIS/Cofins cumulativo antes da reforma (%)</label><input id="pcp" type="number" inputmode="decimal" step="any" min="0" value="3.65"></div></div>
+    <div class="row" data-r="real"><div class="f"><label for="pcr">PIS/Cofins não cumulativo antes da reforma (%)</label><input id="pcr" type="number" inputmode="decimal" step="any" min="0" value="9.25"><div class="hint">Já dá crédito sobre a matéria-prima.</div></div></div>
+    <div data-r="simp">
+      <div class="row">
+        <div class="f"><label for="das">Alíquota efetiva do DAS (%)</label><input id="das" type="number" inputmode="decimal" step="any" min="0" value="9"></div>
+        <div class="f"><label for="dasPc">Parte do PIS/Cofins no DAS (%)</label><input id="dasPc" type="number" inputmode="decimal" step="any" min="0" max="100" value="20"><div class="hint">Veja a repartição do seu anexo e faixa.</div></div>
+      </div>
+      <fieldset style="margin-top:12px"><legend>Em 2027, a CBS/IBS será paga</legend>
+        <div class="seg">
+          <label><input type="radio" name="sop" id="sop-dentro" value="dentro" checked><span>Dentro do DAS<small>crédito limitado ao cliente</small></span></label>
+          <label><input type="radio" name="sop" id="sop-fora" value="fora"><span>Por fora<small>regime regular, crédito integral</small></span></label>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="step"><span class="dot">2</span><div><h2>O contrato</h2><p class="sub">Identifique o contrato e escolha se o cálculo é pelo valor total ou item a item.</p></div></div>
+    <div class="row" style="margin-top:0">
+      <div class="f"><label for="cli">Nome do cliente</label><input id="cli" type="text" placeholder="Nome ou razão social"></div>
+      <div class="f"><label for="ctr">Nº do contrato ou pedido</label><input id="ctr" type="text" placeholder="Ex.: 045/2026"></div>
+      <div class="f"><label for="reaj">Reajuste até faturar (%)</label><input id="reaj" type="number" inputmode="decimal" step="any" value="5"><div class="hint">INCC, IPCA ou o índice do contrato.</div></div>
+    </div>
+    <fieldset style="margin-top:14px"><legend>Calcular</legend>
+      <div class="seg">
+        <label><input type="radio" name="modo" id="modo-total" value="total" checked><span>Pelo total<small>um valor para o contrato</small></span></label>
+        <label><input type="radio" name="modo" id="modo-item" value="item"><span>Por item<small>cada produto ou serviço</small></span></label>
+      </div>
+    </fieldset>
+    <div id="boxTotal">
+      <div class="row"><div class="f"><label for="nome">Produto ou serviço</label><input id="nome" type="text" placeholder="Ex.: Execução de estrutura de concreto"></div></div>
+      <fieldset style="margin-top:12px"><legend>Tipo</legend>
+      <div class="seg">
+        <label><input type="radio" name="tipo" id="tipo-obra" value="obra" checked><span>Empreitada de construção civil<small>ISS, redução de 50%</small></span></label>
+        <label><input type="radio" name="tipo" id="tipo-serv" value="serv"><span>Outros serviços<small>ISS, alíquota cheia</small></span></label>
+        <label><input type="radio" name="tipo" id="tipo-merc" value="merc"><span>Material ou produto<small>ICMS, alíquota cheia</small></span></label>
+      </div></fieldset>
+      <div class="row">
+        <div class="f"><label for="valor">Valor fechado no contrato (R$)</label><input id="valor" type="number" inputmode="decimal" step="any" min="0" value="1000000"></div>
+        <div class="f"><label for="loc" id="locLb">Alíquota do ISS (%)</label><input id="loc" type="number" inputmode="decimal" step="any" min="0" value="5"></div>
+        <div class="f redBox"><label for="red">Redução da CBS/IBS (%)</label><input id="red" type="number" inputmode="decimal" step="any" min="0" max="100" value="50"><div class="hint" id="redHint"></div></div>
+      </div>
+      <span class="tag" id="tipoTag"></span>
+    </div>
+    <div id="boxItens" hidden>
+      <div id="items"></div>
+      <button type="button" class="add" id="addIt">+ Incluir item</button>
+      <p class="hint" id="itTot" style="margin-top:10px"></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="step"><span class="dot">3</span><div><h2>Créditos do fornecedor</h2><p class="sub">Em 2027 quase toda compra com CBS/IBS destacada vira crédito. É o que derruba o custo.</p></div></div>
+    <div class="seg">
+      <label><input type="radio" name="cm" id="cm-custo" value="custo" checked><span>Pelo custo<small>% do preço</small></span></label>
+      <label><input type="radio" name="cm" id="cm-cred" value="cred"><span>Crédito pronto<small>T2 e T3 em % do preço</small></span></label>
+    </div>
+    <div class="row">
+      <div class="f"><label for="sga" id="sgaLb">SG&amp;A (% do preço)</label><input id="sga" type="number" inputmode="decimal" step="any" min="0" max="100" value="10"></div>
+      <div class="f"><label for="mp" id="mpLb">Matéria-prima (% do preço)</label><input id="mp" type="number" inputmode="decimal" step="any" min="0" max="100" value="30"></div>
+    </div>
+    <div class="hint" id="cmHint"></div>
+    <label class="chk"><input type="checkbox" id="rep" checked><span>Repassar ao cliente a economia com os créditos (preço neutro)</span></label>
+  </section>
+
+  <details class="card" id="par">
+    <summary>Parâmetros de 2027</summary>
+    <div class="row">
+      <div class="f"><label for="cbs">CBS de referência (%)</label><input id="cbs" type="number" inputmode="decimal" step="any" min="0" value="8.8"><div class="hint">Estimativa: o valor oficial sai por resolução do Senado.</div></div>
+      <div class="f"><label for="corte">Redução da CBS em 2027 (p.p.)</label><input id="corte" type="number" inputmode="decimal" step="any" min="0" value="0.1"></div>
+      <div class="f"><label for="ibs">IBS de teste em 2027 (%)</label><input id="ibs" type="number" inputmode="decimal" step="any" min="0" value="0.1"><div class="hint">0,05% estadual + 0,05% municipal.</div></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="exBase" checked><span>ISS/ICMS fora da base da CBS/IBS durante a transição</span></label>
+    <div class="btns" style="margin-top:14px"><button type="button" id="reset">Restaurar padrões do cálculo</button></div>
+    <p class="hint">Restaura os valores do cálculo. Os dados da empresa e do cliente ficam.</p>
+  </details>
+</form>
+
+<section class="res" aria-live="polite">
+  <div class="hero">
+    <div class="id" id="hId" hidden></div>
+    <div class="k">Valor da nota em 2027</div>
+    <div class="v" id="hV">—</div>
+    <p class="s" id="hS"></p>
+    <span class="pill" id="hP"></span>
+  </div>
+  <div class="card" id="itCard" hidden>
+    <h2>Resultado por item</h2>
+    <p class="sub">Cada item é calculado com o seu tipo, imposto local e redução. O total soma todos.</p>
+    <div class="scroll"><table class="stack" id="itTab"></table></div>
+  </div>
+  <div class="card">
+    <h2>Como chegamos a esse valor</h2>
+    <p class="sub">Partimos do contrato reajustado, tiramos os tributos antigos para achar a receita que você precisa manter, e montamos a nota de 2027 por cima dela.</p>
+    <ol class="wf" id="wf"></ol>
+  </div>
+</section>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="kpis" id="kpis"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="card">
+    <h2>T2 e T3: créditos novos do fornecedor</h2>
+    <p class="sub">O que a reforma acrescenta de crédito em relação às regras antigas, em % do preço.</p>
+    <div class="scroll"><table id="tnov"></table></div>
+    <p class="note" id="tnote" style="margin-top:8px"></p>
+  </div>
+  <div class="card">
+    <h2>Para onde vai cada real da nota</h2>
+    <div class="legend"><span><i class="net"></i>Fica com a empresa</span><span><i class="tax"></i>Tributo líquido, após créditos</span></div>
+    <div id="bars"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap card">
+  <h2>Comparação item a item</h2>
+  <p class="sub">“Receita líquida” é a nota menos os tributos sobre consumo, mais os créditos recuperados. IRPJ, CSLL, CPRB e INSS não entram.</p>
+  <div class="scroll"><table class="stack" id="tab"></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Entenda os termos</h2>
+  <div class="gl" style="margin-top:12px">
+    <div><b>CBS</b><p>Contribuição federal que substitui PIS e Cofins. Em 2027 já entra com a alíquota cheia.</p></div>
+    <div><b>IBS</b><p>Imposto de estados e municípios que vai substituir ICMS e ISS. Em 2027 é só um teste de 0,1%.</p></div>
+    <div><b>Por fora</b><p>CBS e IBS não entram na própria base: vêm destacados na nota, somados ao preço.</p></div>
+    <div><b>Crédito</b><p>O tributo pago nas compras é descontado do tributo devido nas vendas. Quem compra de você também aproveita.</p></div>
+    <div><b>Redução de alíquota</b><p>Empreitadas de construção civil pagam CBS/IBS com 50% de redução. Alguns serviços profissionais regulamentados têm 30%.</p></div>
+    <div><b>Reequilíbrio</b><p>Ajuste do preço para que a troca de tributos não tire nem dê margem a nenhuma das partes.</p></div>
+  </div>
+  <div class="tl">
+    <div><b>2026</b>Teste: CBS 0,9% e IBS 0,1% destacados e compensados. Nada muda no caixa.</div>
+    <div class="now"><b>2027</b>CBS cheia, PIS/Cofins extintos, IBS 0,1%. ISS e ICMS continuam inteiros.</div>
+    <div><b>2029 a 2032</b>ISS e ICMS caem aos poucos e o IBS sobe.</div>
+    <div><b>2033</b>Só CBS e IBS.</div>
+  </div>
+  <div class="two">
+    <div class="card"><h3>Por que vale a data do faturamento</h3>
+      <ul class="ck">
+        <li>O tributo segue a data do fornecimento, não a da assinatura. Contrato fechado até fevereiro e faturado a partir de março de 2027 já paga CBS, e não PIS/Cofins.</li>
+        <li>A LC 214/2025 prevê o reequilíbrio de contratos assinados antes da reforma. Inclua uma cláusula de revisão tributária nos contratos novos.</li>
+        <li>Incorporação, RET, venda de imóvel com redutor social e o tratamento de adiantamentos ficam fora desta calculadora.</li>
+      </ul></div>
+    <div class="card"><h3>Por regime</h3>
+      <ul class="ck">
+        <li><b>Presumido:</b> sai o PIS/Cofins de 3,65% sem crédito e entra a CBS com crédito amplo.</li>
+        <li><b>Real:</b> sai o PIS/Cofins de 9,25% e o crédito passa a valer também para despesas gerais.</li>
+        <li><b>Simples:</b> pode manter a CBS no DAS ou pagar CBS/IBS por fora, numa opção feita por semestre.</li>
+      </ul></div>
+  </div>
+  <p class="note" style="margin-top:16px">Estimativa para planejamento e negociação. Confirme com o seu contador antes de emitir notas ou assinar aditivos. Os dados ficam só neste navegador.</p>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const nv=x=>{const n=parseFloat(x);return isFinite(n)?n:0};
+const num=i=>nv($(i).value);
+const pick=n=>document.querySelector(`input[name=${n}]:checked`).value;
+const brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const pf=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const R=v=>brl.format(v||0), Pc=v=>pf.format(v||0)+'%';
+const dv=(x,y)=>y?x/y:0;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='calc-reforma-construcao-v3';
+const ID_FIELDS=['emp','cnpj','cid','cont','cli','ctr','nome'];
+const ids=['reg-real','reg-pres','reg-simp','modo-total','modo-item','tipo-obra','tipo-serv','tipo-merc','valor','reaj','loc','red','cm-custo','cm-cred','sga','mp','pcp','pcr','das','dasPc','sop-dentro','sop-fora','rep','cbs','corte','ibs','exBase',...ID_FIELDS];
+const isB=e=>/checkbox|radio/.test(e.type);
+const defs={};for(const i of ids)defs[i]=isB($(i))?$(i).checked:$(i).value;
+const apply=s=>{for(const i of ids){if(!(i in s))continue;const e=$(i);if(isB(e))e.checked=!!s[i];else e.value=s[i]??''}};
+
+const TIPO={obra:'Empreitada de construção civil',serv:'Outros serviços',merc:'Material ou produto'};
+const DEF={obra:{loc:'5',red:'50'},serv:{loc:'5',red:'0'},merc:{loc:'18',red:'0'}};
+const REG={real:'Lucro Real',pres:'Lucro Presumido',simp:'Simples Nacional'};
+let items=[],seq=1,cur=null,lastTipo='obra',lastCm='custo';
+const newItem=o=>({id:seq++,nome:String(o?.nome??''),tipo:TIPO[o?.tipo]?o.tipo:'obra',valor:String(o?.valor??''),loc:String(o?.loc??'5'),red:String(o?.red??'50')});
+
+// estado (guardado neste navegador e mantido entre versões da página)
+const getState=()=>{const f={};for(const i of ids)f[i]=isB($(i))?$(i).checked:$(i).value;return {f,items:items.map(({id,...x})=>x)}};
+const setState=s=>{if(!s)return;if(s.f)apply(s.f);if(Array.isArray(s.items))items=s.items.map(newItem);drawItems()};
+const lsLoad=()=>{try{
+  const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.f)return s;
+  const o=JSON.parse(localStorage.getItem('calc-reforma-construcao-v2')||'null');if(o)return {f:o};
+  const v1=JSON.parse(localStorage.getItem('calc-reforma-construcao-v1')||'null');
+  if(v1){const f={...v1};if(v1['tipo-serv']){f['tipo-obra']=true;f['tipo-serv']=false}f.red=v1.aplRed===false?'0':'50';return {f}}
+}catch(e){}return null};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(getState()))}catch(e){}};
+
+// itens
+function drawItems(){
+  $('items').innerHTML=items.map((it,n)=>{const p=`i${it.id}`;return `<div class="item" data-id="${it.id}">
+    <div class="ihead"><b>Item ${n+1}</b><button type="button" data-rm="${it.id}" aria-label="Remover item ${n+1}" ${items.length<2?'disabled':''}>Remover</button></div>
+    <div class="row">
+      <div class="f" style="grid-column:1/-1"><label for="${p}-nome">Produto ou serviço</label><input id="${p}-nome" data-k="nome" type="text" value="${esc(it.nome)}" placeholder="Descrição do item"></div>
+      <div class="f" style="grid-column:1/-1"><label for="${p}-tipo">Tipo</label><select id="${p}-tipo" data-k="tipo">${Object.entries(TIPO).map(([k,v])=>`<option value="${k}"${k===it.tipo?' selected':''}>${v}</option>`).join('')}</select></div>
+      <div class="f"><label for="${p}-valor">Valor fechado (R$)</label><input id="${p}-valor" data-k="valor" type="number" inputmode="decimal" step="any" min="0" value="${esc(it.valor)}"></div>
+      <div class="f"><label for="${p}-loc" id="${p}-locLb">${it.tipo==='merc'?'ICMS':'ISS'} (%)</label><input id="${p}-loc" data-k="loc" type="number" inputmode="decimal" step="any" min="0" value="${esc(it.loc)}"></div>
+      <div class="f redBox"><label for="${p}-red">Redução CBS/IBS (%)</label><input id="${p}-red" data-k="red" type="number" inputmode="decimal" step="any" min="0" max="100" value="${esc(it.red)}"></div>
+    </div>
+    <div class="hint" id="${p}-h"></div></div>`}).join('');
+}
+const addItem=o=>{items.push(newItem(o));drawItems();calc();const n=items[items.length-1];const e=$(`i${n.id}-nome`);if(e)e.focus()};
+$('addIt').addEventListener('click',()=>addItem({tipo:'obra',loc:'5',red:'50'}));
+$('items').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b||items.length<2)return;items=items.filter(x=>x.id!=b.dataset.rm);drawItems();calc()});
+
+// cálculo de um item
+function one(g,it){
+  const P=it.valor*(1+g.reaj);
+  const loc=it.loc/100, red=Math.min(100,Math.max(0,it.red)), fr=1-red/100;
+  const locNm=it.tipo==='merc'?'ICMS':'ISS';
+  const custo=x=>P*(g.cred?(g.tIn?x/g.tIn:0):x)/100;
+  const sgV=custo(g.sga), mpV=custo(g.mp);
+  const a={fat:P,pc:0,loc:0,das:0,cbs:0,ibs:0,cr:0,cr2:0,cr3:0,cli:0};
+  if(g.reg==='pres'){a.pc=P*g.pcp;a.loc=P*loc}
+  if(g.reg==='real'){a.pc=P*g.pcr;a.cr3=mpV*g.pcr;a.cr=a.cr3;a.loc=P*loc;a.cli=P*g.pcr}
+  if(g.simp){a.das=P*g.das;a.cli=a.das*g.share}
+  a.net=a.fat-a.pc-a.loc-a.das+a.cr;
+  const locR=g.simp?0:loc, dasR=g.simp?(g.dentro?g.das:g.das*(1-g.share)):0;
+  const bf=(g.exBase&&!g.simp)?(1-locR):1;
+  const t=g.dentro?0:g.tIn*fr;
+  const cr2=g.dentro?0:sgV*g.tIn, cr3=g.dentro?0:mpV*g.tIn, cr27=cr2+cr3;
+  const k=1-locR-dasR;
+  const y=B=>{const o={pc:0,loc:B*locR,das:B*dasR,cr:cr27,cr2,cr3,B};const base=B*bf;o.cbs=g.dentro?0:base*g.cbsR*fr;o.ibs=g.dentro?0:base*g.ibsR*fr;o.fat=B+o.cbs+o.ibs;o.net=B-o.loc-o.das+o.cr;o.cli=g.dentro?o.das*g.share:o.cbs+o.ibs;return o};
+  const b=y(dv(a.net-(g.rep?cr27:0),k)), c=y(dv(P,1+bf*t));
+  return {P,a,b,c,loc,locR,dasR,red,fr,bf,locNm};
+}
+const F=['fat','pc','loc','das','cbs','ibs','cr','cr2','cr3','cli','net','B'];
+
+function calc(){
+  const reg=pick('reg'),sop=pick('sop'),cred=pick('cm')==='cred',modo=pick('modo');
+  const simp=reg==='simp',dentro=simp&&sop==='dentro';
+  document.querySelectorAll('[data-r]').forEach(e=>e.hidden=e.dataset.r!==reg);
+  document.querySelectorAll('.redBox').forEach(e=>e.hidden=dentro);
+  $('boxTotal').hidden=modo!=='total';$('boxItens').hidden=modo!=='item';
+  if(modo==='item'&&!items.length){items=[newItem({nome:$('nome').value,tipo:pick('tipo'),valor:$('valor').value,loc:$('loc').value,red:$('red').value})];drawItems()}
+
+  const cbsR=Math.max(0,num('cbs')-num('corte'))/100, ibsR=num('ibs')/100;
+  const g={reg,simp,dentro,cred,reaj:num('reaj')/100,pcp:num('pcp')/100,pcr:num('pcr')/100,das:num('das')/100,share:num('dasPc')/100,cbsR,ibsR,tIn:cbsR+ibsR,sga:num('sga'),mp:num('mp'),rep:$('rep').checked&&!dentro,exBase:$('exBase').checked};
+
+  const list=modo==='total'
+    ?[{id:0,nome:$('nome').value.trim(),tipo:pick('tipo'),valor:num('valor'),loc:num('loc'),red:num('red')}]
+    :items.map(it=>({id:it.id,nome:it.nome.trim(),tipo:it.tipo,valor:nv(it.valor),loc:nv(it.loc),red:nv(it.red)}));
+  const rs=list.map(it=>({it,...one(g,it)}));
+  const sum=k=>{const o={};for(const f of F)o[f]=rs.reduce((s,r)=>s+(r[k][f]||0),0);return o};
+  const a=sum('a'),b=sum('b'),c=sum('c'),P=rs.reduce((s,r)=>s+r.P,0),V0=rs.reduce((s,r)=>s+r.it.valor,0);
+  const nomes=new Set(rs.map(r=>r.locNm)), locNm=nomes.size===1?[...nomes][0]:'ISS/ICMS';
+  const r1=rs.length===1?rs[0]:null;
+  const dif=dv(b.fat,P)-(P?1:0), sg=v=>v>=0?'+':'−';
+  const tipo0=list[0]?.tipo||'obra';
+
+  // rótulos
+  $('locLb').textContent=`Alíquota do ${tipo0==='merc'?'ICMS':'ISS'} (%)`;
+  $('redHint').textContent={obra:'Regime de bens imóveis da LC 214/2025: 50%.',serv:'Em geral 0%. Engenharia, arquitetura e outras profissões regulamentadas podem ter 30%.',merc:'Material e produto seguem a alíquota cheia (0%).'}[tipo0];
+  if(modo==='total'&&r1){$('tipoTag').textContent=dentro?'CBS dentro do DAS: sem destaque e sem redução':r1.red>0?`CBS/IBS com ${pf.format(r1.red)}% de redução: ${Pc(g.tIn*r1.fr*100)} efetivos`:`CBS/IBS com alíquota cheia: ${Pc(g.tIn*100)}`;$('tipoTag').className='tag'+(r1.red>0&&!dentro?' on':'')}
+  $('sgaLb').textContent=cred?'T2: crédito sobre SG&A (% do preço)':'SG&A: despesas gerais (% do preço)';
+  $('mpLb').textContent=cred?'T3: crédito sobre matéria-prima (% do preço)':'Matéria-prima e materiais (% do preço)';
+  $('cmHint').textContent=dentro?'Com a CBS dentro do DAS a empresa não toma créditos.':cred
+    ?`Crédito total de CBS/IBS em % do preço com ${locNm}, como no seu modelo (ex.: T2 2,68%, T3 1,26%). Vale para todos os itens.`
+    :'Compras de quem destaca CBS/IBS. O crédito usa a alíquota cheia, porque o fornecedor não tem a redução. Vale para todos os itens.';
+  if(modo==='item'){
+    for(const r of rs){const h=$(`i${r.it.id}-h`);if(h)h.textContent=`Nota 2027: ${R(r.b.fat)} · reequilíbrio ${sg(dv(r.b.fat,r.P)-1)}${Pc(Math.abs((dv(r.b.fat,r.P)-(r.P?1:0))*100))}${dentro?'':` · CBS/IBS efetiva ${Pc(g.tIn*r.fr*100)}`}`;const l=$(`i${r.it.id}-locLb`);if(l)l.textContent=`${r.locNm} (%)`}
+    $('itTot').textContent=`${rs.length} ${rs.length===1?'item':'itens'} · ${R(V0)} fechados · nota 2027 de ${R(b.fat)}`;
+  }
+
+  // identificação
+  const idd={emp:$('emp').value.trim(),cnpj:$('cnpj').value.trim(),cid:$('cid').value.trim(),cont:$('cont').value.trim(),cli:$('cli').value.trim(),ctr:$('ctr').value.trim()};
+  const idLine=[idd.cli&&`Cliente: ${idd.cli}`,idd.ctr&&`Contrato/pedido nº ${idd.ctr}`].filter(Boolean).join(' · ');
+  $('hId').hidden=!idLine;$('hId').textContent=idLine;
+
+  // destaque
+  $('hV').textContent=R(b.fat);
+  $('hS').textContent=dentro
+    ?`Com a CBS dentro do DAS, o preço fica igual ao contrato reajustado. O cliente aproveita como crédito só ${R(b.cli)}.`
+    :`${R(b.B)} de preço${simp?'':` com ${locNm}`} + ${R(b.cbs)} de CBS + ${R(b.ibs)} de IBS destacados na nota.`;
+  $('hP').textContent=`Reequilíbrio de ${sg(dif)}${Pc(Math.abs(dif*100))} sobre ${R(P)}`;
+
+  // resultado por item
+  $('itCard').hidden=modo!=='item';
+  const itRows=rs.map((r,n)=>({n:n+1,nome:r.it.nome||(modo==='total'?'Não informado':`Item ${n+1}`),tipo:TIPO[r.it.tipo],P:r.P,fat:r.b.fat,cbs:r.b.cbs,ibs:r.b.ibs,dif:dv(r.b.fat,r.P)-(r.P?1:0),valor:r.it.valor,loc:r.loc*100,red:r.red}));
+  if(modo==='item')$('itTab').innerHTML='<thead><tr><th>Item</th><th>Tipo</th><th>Valor reajustado</th><th>Nota 2027</th><th>Reequilíbrio</th></tr></thead><tbody>'+
+    itRows.map(x=>`<tr><td>${esc(x.nome)}</td><td>${x.tipo}</td><td>${R(x.P)}</td><td>${R(x.fat)}</td><td>${sg(x.dif)}${Pc(Math.abs(x.dif*100))}</td></tr>`).join('')+
+    `<tr class="tot"><td>Total</td><td></td><td>${R(P)}</td><td>${R(b.fat)}</td><td>${sg(dif)}${Pc(Math.abs(dif*100))}</td></tr></tbody>`;
+
+  // passo a passo
+  const t26=a.pc+a.loc+a.das-a.cr;
+  const parts26=[a.pc&&`PIS/Cofins ${R(a.pc)}`,a.loc&&`${locNm} ${R(a.loc)}`,a.das&&`DAS ${R(a.das)}`,a.cr&&`menos crédito de PIS/Cofins ${R(a.cr)}`].filter(Boolean).join(', ');
+  const redTxt=r=>r.red?` × (1 − ${pf.format(r.red)}%)`:'';
+  const st=[];
+  st.push({l:'Contrato reajustado',d:`${rs.length>1?`${rs.length} itens: `:''}${R(V0)} × (1 + ${Pc(num('reaj'))})`,v:P,run:P,cls:'sum'});
+  st.push({l:'Tributos antigos que saem do preço',d:parts26||'—',v:-t26,run:a.net});
+  st.push({l:'Receita líquida a manter',d:'É o que sobra para a empresa hoje. A nota de 2027 é montada para preservar esse valor.',v:a.net,run:a.net,cls:'sum'});
+  if(g.rep&&b.cr)st.push({l:'Créditos novos repassados ao cliente',d:`T2 ${R(b.cr2)} + T3 ${R(b.cr3)}: a empresa recupera esse valor e pode cobrar menos`,v:-b.cr,run:a.net-b.cr});
+  if(!dentro){
+    st.push({l:simp?'DAS de 2027 (sem a parte do PIS/Cofins)':`${locNm} de 2027, por dentro do preço`,d:simp?`${Pc(r1?r1.dasR*100:dv(b.das,b.B)*100)} sobre o preço`:r1?`${Pc(r1.locR*100)} sobre o preço. ISS e ICMS continuam inteiros em 2027`:'Alíquota de cada item, sobre o preço. ISS e ICMS continuam inteiros em 2027',v:b.loc+b.das,run:b.B});
+    st.push({l:'Preço sem CBS/IBS',d:'Base para destacar os novos tributos',v:b.B,run:b.B,cls:'sum'});
+    st.push({l:'+ CBS',d:r1?`${Pc(cbsR*100)}${redTxt(r1)} = ${Pc(cbsR*r1.fr*100)} sobre ${r1.bf<1?`o preço sem ${locNm}`:'o preço'}`:`${Pc(cbsR*100)} com a redução de cada item: ${Pc(dv(b.cbs,b.B)*100)} em média sobre o preço`,v:b.cbs,run:b.B+b.cbs});
+    st.push({l:'+ IBS',d:r1?`${Pc(ibsR*100)}${redTxt(r1)} = ${Pc(ibsR*r1.fr*100)}, fase de teste`:`${Pc(ibsR*100)} com a redução de cada item, fase de teste`,v:b.ibs,run:b.fat});
+  }else st.push({l:'DAS de 2027',d:'A CBS substitui o PIS/Cofins dentro do próprio DAS. O preço não muda.',v:b.das,run:P});
+  st.push({l:'Valor da nota em 2027',d:`${sg(dif)}${Pc(Math.abs(dif*100))} em relação ao contrato reajustado`,v:b.fat,run:b.fat,cls:'fin'});
+  const mx=Math.max(...st.map(s=>s.run),1);
+  $('wf').innerHTML=st.map(s=>`<li class="${s.cls||''}"><span class="l">${s.l}</span><span class="n ${s.cls?'':s.v<0?'m':'p'}">${s.cls?'':s.v<0?'− ':'+ '}${R(Math.abs(s.v))}</span><span class="d">${s.d}</span><span class="bar"><i style="width:${Math.max(0,s.run/mx*100)}%"></i></span></li>`).join('');
+
+  // indicadores
+  const lossC=c.net-a.net;
+  $('kpis').innerHTML=[[R(b.fat-b.cli),'Custo líquido para o cliente que toma crédito'],[R(b.fat-b.net),'Tributo líquido em 2027, após créditos'],[R(b.cr),'Créditos de CBS/IBS sobre compras'],[sg(lossC)+R(Math.abs(lossC)),'Efeito na receita se faturar sem reequilíbrio']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+
+  // T2 e T3
+  const nT2=b.cr2-a.cr2, nT3=b.cr3-a.cr3;
+  const tn=[['(−) T2: SG&A',nT2],['(−) T3: matéria-prima',nT3],['Total dos créditos novos',nT2+nT3]];
+  $('tnov').innerHTML='<thead><tr><th>Crédito</th><th>% do preço</th><th>Valor</th></tr></thead><tbody>'+tn.map(([l,v],j)=>`<tr class="${j===2?'tot':''}"><td>${l}</td><td>${Pc(dv(v,P)*100)}</td><td>${R(-v)}</td></tr>`).join('')+'</tbody>';
+  $('tnote').textContent=dentro?'Com a CBS dentro do DAS a empresa não toma créditos de CBS/IBS, por isso T2 e T3 ficam zerados.'
+    :`Sobre o preço reajustado de ${R(P)}, com ${locNm}.`+(reg==='real'?' No Lucro Real, T3 já desconta o crédito de PIS/Cofins que a matéria-prima dava antes.':'')+(g.rep?' Esses créditos já reduzem o valor da nota.':' Os créditos não estão sendo repassados: ficam como ganho da empresa.');
+
+  // barras
+  const sc=[['Regras antigas, com PIS/Cofins',a],['2027 com reequilíbrio',b],['2027 sem reequilíbrio',c]];
+  const m2=Math.max(...sc.map(s=>s[1].fat),1);
+  $('bars').innerHTML=sc.map(([l,o])=>{const tx=o.fat-o.net;return `<div class="bar3"><div class="lb">${l}</div><div class="track" style="width:${o.fat/m2*100}%"><i class="net" style="width:${Math.max(0,dv(o.net,o.fat)*100)}%"></i><i class="tax" style="width:${Math.max(0,dv(tx,o.fat)*100)}%"></i></div><div class="val">${R(o.fat)} = ${R(o.net)} + ${R(tx)} de tributo</div></div>`}).join('');
+
+  // tabela
+  const rows=[['Valor da nota','fat'],['PIS/Cofins','pc'],[locNm,'loc'],['DAS','das'],['CBS destacada','cbs'],['IBS destacado','ibs'],['(−) T2: créditos sobre SG&A','cr2'],['(−) T3: créditos sobre matéria-prima','cr3'],['Tributo líquido','tl'],['Receita líquida da empresa','net'],['Crédito que o cliente aproveita','cli']]
+    .filter(([,k])=>!(k==='das'&&!simp)&&!(k==='loc'&&simp));
+  const val=(o,k)=>k==='tl'?o.fat-o.net:o[k];
+  $('tab').innerHTML='<thead><tr><th>Item</th>'+sc.map(s=>`<th>${s[0]}</th>`).join('')+'</tr></thead><tbody>'+
+    rows.map(([l,k])=>`<tr class="${k==='net'?'tot':''}"><td>${l}</td>${sc.map(([,o],j)=>`<td class="${k==='fat'&&j===1?'hl':''}">${R(val(o,k))}</td>`).join('')}</tr>`).join('')+'</tbody>';
+
+  const regNm=REG[reg]+(simp?(dentro?' (CBS no DAS)':' (CBS/IBS por fora)'):'');
+  const prem=[['Regime',regNm],['Cálculo',modo==='total'?'pelo total':`por item (${rs.length} ${rs.length===1?'item':'itens'})`]];
+  if(modo==='total'&&r1)prem.push(['Produto ou serviço',list[0].nome||'—'],['Tipo de contrato',TIPO[tipo0]],['Valor fechado no contrato',R(V0)],[`Alíquota do ${r1.locNm}`,simp?'dentro do DAS':Pc(r1.loc*100)],['Redução da CBS/IBS',dentro?'não se aplica':pf.format(r1.red)+'%']);
+  else prem.push(['Valor fechado (soma dos itens)',R(V0)]);
+  prem.push(['Reajuste',Pc(num('reaj'))],['Valor reajustado',R(P)],['CBS 2027',Pc(cbsR*100)],['IBS 2027',Pc(ibsR*100)],['Créditos informados',cred?'crédito pronto (T2/T3)':'pelo custo'],['SG&A',Pc(num('sga'))],['Matéria-prima',Pc(num('mp'))],['Repassar créditos ao preço',g.rep?'sim':'não'],['ISS/ICMS fora da base da CBS/IBS',g.exBase?'sim':'não']);
+  if(reg==='pres')prem.push(['PIS/Cofins antes da reforma',Pc(num('pcp'))]);
+  if(reg==='real')prem.push(['PIS/Cofins antes da reforma',Pc(num('pcr'))]);
+  if(simp)prem.push(['DAS efetivo',Pc(g.das*100)],['Parte do PIS/Cofins no DAS',Pc(g.share*100)]);
+  cur={P,a,b,c,dif,st,tn,rows,val,sc,prem,regNm,locNm,nT2,nT3,idd,modo,itRows,nome:list[0]?.nome||'',tipoNm:modo==='total'?TIPO[tipo0]:`${rs.length} ${rs.length===1?'item':'itens'}`};
+  save();
+}
+
+// resumo em texto
+const idTxt=()=>{const d=cur.idd;return [d.emp&&`Empresa: ${d.emp}${d.cnpj?` (CNPJ ${d.cnpj})`:''}`,d.cli&&`Cliente: ${d.cli}`,d.ctr&&`Contrato/pedido nº ${d.ctr}`].filter(Boolean)};
+const resumo=()=>{const {P,a,b,c,dif,regNm,tipoNm,nT2,nT3,locNm,modo,itRows,nome}=cur;return ['AJUSTES DE CONTRATOS — fechado até 28/02/2027, faturado a partir de 01/03/2027',...idTxt(),`${regNm} · ${modo==='total'?(nome?nome+' · ':'')+tipoNm:tipoNm}`,
+  ...(modo==='item'?itRows.map(x=>`  ${x.n}. ${x.nome} (${x.tipo}): reajustado ${R(x.P)} → nota 2027 ${R(x.fat)}`):[]),
+  `Valor reajustado: ${R(P)}`,`Valor da nota em 2027: ${R(b.fat)} (preço ${R(b.B)} + CBS ${R(b.cbs)} + IBS ${R(b.ibs)})`,`Reequilíbrio: ${dif>=0?'+':'−'}${Pc(Math.abs(dif*100))}`,`Receita líquida: antes ${R(a.net)} | 2027 com reequilíbrio ${R(b.net)} | sem reequilíbrio ${R(c.net)}`,`Créditos novos: T2 ${Pc(dv(nT2,P)*100)} = ${R(-nT2)} | T3 ${Pc(dv(nT3,P)*100)} = ${R(-nT3)} (sobre o preço com ${locNm})`].join('\n')};
+
+// exportação
+const libs={};
+const load1=src=>libs[src]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete libs[src];s.remove();no(new Error('lib'))};document.head.append(s)});
+// primeiro a cópia local (funciona offline); se faltar, a CDN
+const load=([local,cdn])=>load1(local).catch(()=>load1(cdn));
+const JSPDF=['vendor/jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+const AUTOT=['vendor/jspdf.plugin.autotable.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'];
+const SHEET=['vendor/xlsx.full.min.js','https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'];
+const inClaude=!!(window.claude&&window.claude.use);
+const dlP=inClaude?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
+const hoje=()=>new Date().toLocaleDateString('pt-BR');
+const toast=(m,ms=3500)=>{$('toast').textContent=m;clearTimeout(toast.t);if(ms)toast.t=setTimeout(()=>$('toast').textContent='',ms)};
+const arq=ext=>{const s=(cur.idd.ctr||cur.idd.cli||'contrato').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'contrato';return `ajuste-${s}.${ext}`};
+
+async function entregar(nome,blob){
+  if(inClaude){
+    const d=await Promise.race([dlP,new Promise(r=>setTimeout(()=>r(null),8000))]);
+    if(!d){toast('Esta visualização não permite salvar arquivos. Use o app instalado ou a versão web.',7000);return}
+    try{await d.save({filename:nome,data:blob});toast('Arquivo salvo.')}
+    catch(e){toast(e&&e.code==='declined'?'Download cancelado.':'Não foi possível salvar o arquivo aqui.')}
+    return;
+  }
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=nome;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Arquivo salvo.');
+}
+
+async function pdf(){
+  await load(JSPDF);await load(AUTOT);
+  const {jsPDF}=window.jspdf, doc=new jsPDF({unit:'pt',format:'a4'});
+  const T=s=>String(s).replace(/[\u2212\u2013\u2014]/g,'-').replace(/[\u00a0\u202f]/g,' ').replace(/[^\x00-\xff]/g,'');
+  const W=595, M=40, {P,b,dif,st,tn,rows,val,sc,prem,regNm,tipoNm,idd,modo,itRows,nome}=cur;
+  const sgn=v=>v>=0?'+':'-';
+  // faixa do título, com os dados da empresa à direita
+  doc.setFillColor(74,96,116);doc.rect(0,0,W,100,'F');
+  doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(18);
+  doc.text('AJUSTES DE CONTRATOS',M,44);
+  doc.setFont('helvetica','normal');doc.setFontSize(10);
+  doc.text(T('Fechado até 28/02/2027, faturado a partir de 01/03/2027'),M,62);
+  doc.setFontSize(8.5);doc.text(T('Gerado em '+hoje()),M,80);
+  const empL=[[idd.emp,'bold',10.5],[idd.cnpj&&`CNPJ ${idd.cnpj}`,'normal',9],[idd.cid,'normal',9],[idd.cont,'normal',9]].filter(x=>x[0]);
+  let ey=empL.length>2?32:44;
+  for(const [t,f,s] of empL){doc.setFont('helvetica',f);doc.setFontSize(s);const ln=doc.splitTextToSize(T(t),210).slice(0,2);doc.text(ln,W-M,ey,{align:'right'});ey+=ln.length*(s+3.5)}
+  // cliente, contrato e regime
+  const cw=(W-2*M)/3;
+  [['Cliente',idd.cli||'—'],['Contrato ou pedido',idd.ctr||'—'],['Regime',regNm]].forEach(([l,v],i)=>{const x=M+i*cw;
+    doc.setTextColor(95,95,90);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text(T(l),x,124);
+    doc.setTextColor(18,18,18);doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.text(doc.splitTextToSize(T(v),cw-14).slice(0,2),x,139)});
+  doc.setDrawColor(220,220,214);doc.setLineWidth(.8);doc.line(M,164,W-M,164);
+  // valor da nota e reequilíbrio
+  doc.setFillColor(243,243,240);doc.roundedRect(M,178,W-2*M,62,6,6,'F');
+  doc.setTextColor(95,95,90);doc.setFont('helvetica','normal');doc.setFontSize(9);
+  doc.text('Valor da nota em 2027',M+16,198);doc.text(T('Reequilíbrio'),W-M-16,198,{align:'right'});
+  doc.setTextColor(18,18,18);doc.setFont('helvetica','bold');doc.setFontSize(22);doc.text(T(R(b.fat)),M+16,226);
+  doc.setFontSize(15);doc.text(T(`${sgn(dif)}${Pc(Math.abs(dif*100))}`),W-M-16,218,{align:'right'});
+  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(95,95,90);
+  doc.text(T(`sobre ${R(P)} reajustados`),W-M-16,231,{align:'right'});
+  const base={theme:'grid',margin:{left:M,right:M},styles:{fontSize:9,cellPadding:5,lineColor:[220,220,214],textColor:[18,18,18]},headStyles:{fillColor:[18,18,18],textColor:[255,255,255]}};
+  // começa a seção na página seguinte se a tabela não couber inteira
+  const sec=(y,t,n=0)=>{if(y+(n+1)*21+24>800){doc.addPage();y=50}doc.setTextColor(18,18,18);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(T(t),M,y);return y+8};
+  // produto/serviço (pelo total) ou itens: sempre em tabela
+  const itm=modo==='item';
+  let y=sec(266,itm?'Itens':'Produto ou serviço');
+  const body=itRows.map(x=>[T(itm?`${x.n}. ${x.nome}`:x.nome),T(x.tipo),T(R(x.P)),T(R(x.fat)),T(`${sgn(x.dif)}${Pc(Math.abs(x.dif*100))}`)]);
+  if(itm)body.push([{content:'Total',styles:{fontStyle:'bold'}},'',T(R(P)),{content:T(R(b.fat)),styles:{fontStyle:'bold'}},T(`${sgn(dif)}${Pc(Math.abs(dif*100))}`)]);
+  doc.autoTable({...base,startY:y,head:[[itm?'Item':'Produto ou serviço','Tipo','Valor reajustado','Nota 2027','Reequilíbrio']],body,columnStyles:{2:{halign:'right'},3:{halign:'right'},4:{halign:'right'}}});
+  y=sec(doc.lastAutoTable.finalY+26,'Como chegamos a esse valor',st.length);
+  doc.autoTable({...base,startY:y,head:[['Passo','Detalhe','Valor']],body:st.map(s=>[T(s.l),T(s.d),T((s.cls?'':s.v<0?'- ':'+ ')+R(Math.abs(s.v)))]),columnStyles:{0:{cellWidth:150,fontStyle:'bold'},2:{halign:'right',cellWidth:95}},didParseCell:d=>{if(d.section==='body'&&st[d.row.index].cls==='fin'){d.cell.styles.fillColor=[74,96,116];d.cell.styles.textColor=[255,255,255]}}});
+  y=sec(doc.lastAutoTable.finalY+26,'Comparação',rows.length);
+  doc.autoTable({...base,startY:y,head:[['Item',...sc.map(s=>T(s[0]))]],body:rows.map(([l,k])=>[T(l),...sc.map(([,o])=>T(R(val(o,k))))]),columnStyles:{1:{halign:'right'},2:{halign:'right'},3:{halign:'right'}}});
+  y=sec(doc.lastAutoTable.finalY+26,'T2 e T3: créditos novos do fornecedor',tn.length);
+  doc.autoTable({...base,startY:y,head:[['Crédito','% do preço','Valor']],body:tn.map(([l,v])=>[T(l),T(Pc(dv(v,P)*100)),T(R(-v))]),columnStyles:{1:{halign:'right'},2:{halign:'right'}}});
+  y=sec(doc.lastAutoTable.finalY+26,'Premissas',Math.min(prem.length,12));
+  doc.autoTable({...base,startY:y,body:prem.map(([k,v])=>[T(k),T(v)]),columnStyles:{0:{fontStyle:'bold',cellWidth:220}}});
+  y=doc.lastAutoTable.finalY+18;if(y>810){doc.addPage();y=50}
+  doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(95,95,90);
+  doc.text(doc.splitTextToSize(T('Estimativa para planejamento e negociação, com base na EC 132/2023 e na LC 214/2025. A alíquota de referência da CBS de 2027 é estimada. IRPJ, CSLL, CPRB e INSS não estão incluídos. Confirme com o seu contador antes de emitir notas ou assinar aditivos.'),W-2*M),M,y);
+  return doc.output('blob');
+}
+
+async function xlsx(){
+  await load(SHEET);
+  const X=window.XLSX, wb=X.utils.book_new(), {P,b,c,a,dif,st,tn,rows,val,sc,prem,regNm,tipoNm,idd,modo,itRows,nome}=cur;
+  const money='"R$" #,##0.00;-"R$" #,##0.00', pcz='0.00%';
+  const sheet=(aoa,cols,pctCols=[],pctCells=[])=>{const ws=X.utils.aoa_to_sheet(aoa);for(const k in ws){if(k[0]==='!')continue;const cl=ws[k];if(cl.t==='n'){const col=X.utils.decode_cell(k).c;cl.z=(pctCols.includes(col)||pctCells.includes(k))?pcz:money}}ws['!cols']=cols.map(w=>({wch:w}));return ws};
+  const top=[['AJUSTES DE CONTRATOS'],['Fechado até 28/02/2027, faturado a partir de 01/03/2027'],['Gerado em',hoje()],[],
+    ['Empresa',idd.emp],['CNPJ',idd.cnpj],['Cidade/UF',idd.cid],['Contato',idd.cont],['Cliente',idd.cli],['Contrato/pedido nº',idd.ctr],[],
+    ['Regime',regNm],[modo==='total'?'Produto ou serviço':'Itens',modo==='total'?(nome||'—'):tipoNm],[]];
+  const res=[['Resultado',''],['Valor da nota em 2027',b.fat],['Preço sem CBS/IBS',b.B],['CBS destacada',b.cbs],['IBS destacado',b.ibs],['Valor reajustado (regras antigas)',P],['Reequilíbrio',dif],['Receita líquida antes',a.net],['Receita líquida 2027 com reequilíbrio',b.net],['Receita líquida 2027 sem reequilíbrio',c.net],[],['Premissas',''],...prem];
+  const difCell='B'+(top.length+7);
+  X.utils.book_append_sheet(wb,sheet([...top,...res],[40,32],[],[difCell]),'Resumo');
+  if(modo==='item')X.utils.book_append_sheet(wb,sheet([['Item','Produto ou serviço','Tipo','Valor fechado','ISS/ICMS (%)','Redução CBS/IBS (%)','Valor reajustado','CBS','IBS','Nota 2027','Reequilíbrio'],...itRows.map(x=>[x.n,x.nome,x.tipo,x.valor,x.loc/100,x.red/100,x.P,x.cbs,x.ibs,x.fat,x.dif]),['','Total','',itRows.reduce((s,x)=>s+x.valor,0),'','',P,b.cbs,b.ibs,b.fat,dif]],[6,36,28,16,12,16,18,14,14,18,13],[0,4,5,10].filter(i=>i),[]),'Itens');
+  if(modo==='item'){const ws=wb.Sheets.Itens;for(const k in ws){if(k[0]==='!')continue;if(X.utils.decode_cell(k).c===0&&ws[k].t==='n')ws[k].z='0'}}
+  X.utils.book_append_sheet(wb,sheet([['Passo','Detalhe','Valor'],...st.map(s=>[s.l,s.d,s.v])],[38,70,18]),'Passo a passo');
+  X.utils.book_append_sheet(wb,sheet([['Item',...sc.map(s=>s[0])],...rows.map(([l,k])=>[l,...sc.map(([,o])=>val(o,k))])],[38,26,24,24]),'Comparação');
+  X.utils.book_append_sheet(wb,sheet([['Crédito','% do preço','Valor'],...tn.map(([l,v])=>[l,dv(v,P),-v])],[30,14,18],[1]),'T2 e T3');
+  const out=X.write(wb,{bookType:'xlsx',type:'array'});
+  return new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+
+const exportar=(btn,fn,ext)=>async()=>{
+  btn.disabled=true;toast('Gerando o arquivo…',0);
+  try{const blob=await fn();await entregar(arq(ext),blob)}
+  catch(e){toast('Não foi possível gerar o arquivo. Verifique a conexão com a internet e tente de novo.',6000)}
+  finally{btn.disabled=false}
+};
+$('bPdf').addEventListener('click',exportar($('bPdf'),pdf,'pdf'));
+$('bXls').addEventListener('click',exportar($('bXls'),xlsx,'xlsx'));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(resumo());toast('Resumo copiado.')}catch(e){toast('Não foi possível copiar aqui.')}});
+
+// eventos
+$('frm').addEventListener('input',e=>{
+  const box=e.target.closest('.item');
+  if(box){
+    const it=items.find(x=>x.id==box.dataset.id),k=e.target.dataset.k;
+    if(it&&k){const prev=it.tipo;it[k]=e.target.value;
+      if(k==='tipo'&&prev!==it.tipo){it.red=DEF[it.tipo].red;if((it.tipo==='merc')!==(prev==='merc'))it.loc=DEF[it.tipo].loc;
+        box.querySelector('[data-k=red]').value=it.red;box.querySelector('[data-k=loc]').value=it.loc}}
+  }
+  if(e.target.name==='tipo'){const tp=pick('tipo');if(tp!==lastTipo){$('red').value=DEF[tp].red;if((tp==='merc')!==(lastTipo==='merc'))$('loc').value=DEF[tp].loc;lastTipo=tp}}
+  if(e.target.name==='cm'){const cm=pick('cm');if(cm!==lastCm){
+    const tIn=(Math.max(0,num('cbs')-num('corte'))+num('ibs'))/100,f=cm==='cred'?tIn:(tIn?1/tIn:0);
+    for(const i of['sga','mp'])$(i).value=+(num(i)*f).toFixed(4);
+    lastCm=cm}}
+  calc();
+});
+$('frm').addEventListener('change',calc);
+$('frm').addEventListener('submit',e=>e.preventDefault());
+$('reset').addEventListener('click',()=>{const keep={};for(const i of ID_FIELDS)keep[i]=$(i).value;apply(defs);apply(keep);items=[];drawItems();lastTipo=pick('tipo');lastCm=pick('cm');calc()});
+// app instalável (PWA): funciona offline e pode ser instalado pelo navegador
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+let instEv=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('bInst').hidden=false});
+addEventListener('appinstalled',()=>{instEv=null;$('bInst').hidden=true;toast('App instalado.')});
+$('bInst').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('bInst').hidden=true});
+const onScroll=()=>$('hdr').classList.toggle('sc',scrollY>10);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// início: dados salvos neste navegador; numa nova versão da página, o que estava digitado volta
+const boot=s=>{setState(s);lastTipo=pick('tipo');lastCm=pick('cm');calc()};
+boot(lsLoad());
+const h=window.claude?.hot;
+if(h){try{h.snapshot?.(getState);if(h.ready)h.ready(d=>{if(d&&d.f)boot(d)})}catch(e){}}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+{
+  "name": "ajustes-de-contratos",
+  "productName": "Ajustes de Contratos",
+  "version": "1.0.0",
+  "description": "Calculadora de ajuste de contratos para a reforma tributária (CBS/IBS): contratos fechados até 28/02/2027 e faturados a partir de 01/03/2027.",
+  "author": "Ajustes de Contratos",
+  "main": "electron/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "web": "npx --yes http-server web -p 8080 -c-1",
+    "vendor": "node scripts/vendor.js",
+    "icons": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/icons.ps1",
+    "dist:win": "electron-builder --win nsis",
+    "dist:mac": "electron-builder --mac dmg",
+    "dist:linux": "electron-builder --linux AppImage"
+  },
+  "build": {
+    "appId": "br.app.ajustesdecontratos",
+    "productName": "Ajustes de Contratos",
+    "copyright": "Ajustes de Contratos",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**",
+      "web/**",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Ajustes de Contratos",
+      "installerLanguages": [
+        "pt_BR"
+      ],
+      "language": "1046",
+      "artifactName": "Ajustes-de-Contratos-Setup-${version}.${ext}"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "build/icon.png",
+      "category": "public.app-category.business"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "build/icon.png",
+      "category": "Office"
+    }
+  },
+  "devDependencies": {
+    "@fontsource/hanken-grotesk": "^6.0.2",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "jspdf": "^2.5.1",
+    "jspdf-autotable": "^3.8.2",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  }
+}
